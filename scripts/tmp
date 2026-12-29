@@ -1,0 +1,11 @@
+# check results
+inbound : socks 0.0.0.0 20170 tag= socks
+inbound : http 0.0.0.0 20171 tag= http
+inbound : http 0.0.0.0 20172 tag= rule-http
+inbound : socks 127.0.0.1 52345 tag= transparent
+inbound : dokodemo-door 127.0.0.1 35803 tag= api-in
+outbound: vless ['34.81.172.212:443'] tag= proxy
+outbound: freedom [] tag= direct
+outbound: blackhole [] tag= block
+outbound: dns [] tag= dns-out
+routing rules: 51
